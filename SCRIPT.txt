@@ -1,0 +1,53 @@
+Cuma Numpang Ngecas 5 Menit (numpang-ngecas)
+Naskah Dialog - Blocky Toon 3D Shorts (2 Suara)
+
+Daftar Tokoh:
+- NANDO (tag Teal #14b8a6): mahasiswa pemilik kamar; ramah santai di awal, mulai capek di tengah, panik saat menara colokan & alarm token, lalu super lemas datar di akhir.
+- YOGA (tag Amber #f59e0b): tetangga kamar kos; cengir polos sopan, enteng tanpa dosa, kalem sok logis, dan tetap polos penuh keheranan saat gelap gulita.
+
+Panduan File:
+Simpan hasil rekaman/generate di folder audio/voice/ dengan nama L01.wav (atau .mp3) s.d. L14.wav (atau 1 file gabungan).
+
+--------------------------------------------------
+
+L01 | YOGA | Sopan, santai, cengir polos di ambang pintu
+Do, numpang ngecas HP lima menit ya? Kamar gue mati lampu.
+
+L02 | NANDO | Ramah, santai, mata tetap ke layar laptop
+Oh, aman, Ga. Colok aja di samping meja.
+
+L03 | NANDO | Mulai bingung, melirik ke samping
+Eh… kok ada kipas angin juga?
+
+L04 | YOGA | Enteng banget, tanpa rasa bersalah
+Panas, Do. Biar HP-nya nggak kepanasan sekalian.
+
+L05 | NANDO | Menghela napas, mencoba sabar
+Hah… yaudah, bentar doang ya.
+
+L06 | YOGA | Ceria santai (menyela dari samping, setelah bunyi klik rice cooker)
+Siap! Eh, sekalian ngangetin nasi bentar ya, sepuluh menit mateng kok!
+
+L07 | NANDO | Kaget melotot, suara naik tinggi
+WOY! Itu rice cooker dari mana asalnya?!
+
+L08 | YOGA | Super kalem, sok masuk akal
+Dari kamar sebelah lah. Masa gue makan beras mentah?
+
+L09 | NANDO | Panik makin jadi, tempo cepat, suara tercekat di akhir
+Ga, stopkontak gue udah cabang tiga bertumpuk! Itu… LO MAU NYETRIKA?!
+
+L10 | YOGA | Santai sambil angkat kemeja lecek
+Satu baju doang, Do. Besok presentasi pagi!
+
+L11 | NANDO | Teriak panik keras (di atas bunyi alarm token)
+JANGAN DICOLOK— METERANNYA BUNYI!!
+
+L12 | YOGA | (Setelah gelap total & klik senter) Heran polos banget, pelan
+Lho… kamar lo juga mati lampu, Do?
+
+L13 | NANDO | Lemas, datar, pasrah setengah menangis
+Menurut lo aja, Ga…
+
+L14 | YOGA | Enteng, sudah siap keluar pintu, ramah tanpa dosa
+Wah, yaudah deh. Gue pindah ngecas ke kamar sebelah ya. Makasih, Do!

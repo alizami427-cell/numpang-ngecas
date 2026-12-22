@@ -1,0 +1,7 @@
+out/
+stills/
+qa_stills/
+events.json
+__pycache__/
+*.mp4
+poster.jpg

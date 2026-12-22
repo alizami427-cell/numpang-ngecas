@@ -1,0 +1,11 @@
+# Credits & Licenses — Cuma Numpang Ngecas 5 Menit
+
+- **Style**: Blocky Toon 3D Shorts (`blocky-toon-shorts`, user's personal style)
+- **Voice Acting / Recording**: User-provided original audio (`audio/voice.wav`)
+- **Fonts (SIL Open Font License 1.1, self-hosted via Lemo-Opuscar `core/fonts/`)**:
+  - `Fredoka` — Copyright 2011–2022 The Fredoka Project Authors (OFL-1.1)
+  - `Lilita One` — Copyright 2011 Juan Montoreano (OFL-1.1)
+- **3D Engine & Helpers**:
+  - Three.js r170 — MIT License
+  - Lemo-Opuscar `core/lib.js`, `core/three/post.js` CoC DoF model, `core/audio/sfx.py`, `core/render/` — MIT License
+- **Music & Foley SFX**: Original procedural synthesis in `mix.py` (no third-party copyrighted samples or loops)
