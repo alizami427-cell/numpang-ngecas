@@ -230,7 +230,11 @@ def sfx_cord_rustle(v=0.55):
 
 def sfx_sting_deadpan(v=0.78):
     # Single dry flat pizzicato plunk
-    return sfx.norm(pizz_bass(45, 0.55, 1.0) + marimba_note(57, 0.25, 0.45)) * v * 0.48
+    out = pizz_bass(45, 0.55, 1.0).copy()
+    m = marimba_note(57, 0.25, 0.45)
+    L = min(len(out), len(m))
+    out[:L] += m[:L]
+    return sfx.norm(out) * v * 0.48
 
 
 def sfx_marimba_outro(v=0.65):
