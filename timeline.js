@@ -116,11 +116,11 @@ export function activeSpeaker(t) {
 //   Wall outlet & tower:  [1.12, 0.68..1.18, 0.24]
 //   Token meter (wall):   [0.62, 1.62, -1.82]
 export const SHOTS = [
-  // S01 (0.00 - 3.70): Hook — Yoga peeks into doorway holding phone charger
+  // S01 (0.00 - 3.70): Hook — Yoga peeks into doorway holding phone charger (clear of outletCol!)
   {
     id: 'yoga_door_hook', t0: 0.00, t1: 3.70,
-    pos: [1.08, 1.48, 0.48], target: [1.26, 1.38, -1.48], fov: 41, aper: 6.4,
-    whip: { fromPos: [1.02, 1.50, 0.88], fromTarget: [1.26, 1.36, -1.48], fromFov: 44, dur: 0.22 },
+    pos: [0.64, 1.44, -0.18], target: [1.24, 1.38, -1.52], fov: 42, aper: 6.2,
+    whip: { fromPos: [0.58, 1.46, 0.10], fromTarget: [1.24, 1.36, -1.52], fromFov: 44, dur: 0.22 },
   },
   // S02 (3.70 - 8.20): Nando seated at study desk typing thesis — slow push-in
   {
@@ -131,8 +131,8 @@ export const SHOTS = [
   // S03 (8.20 - 11.80): Snap whip-pan reveal of mini-fan & charging phone on side stool
   {
     id: 'fan_whip_reveal', t0: 8.20, t1: 11.80,
-    pos: [0.32, 1.36, 3.30], target: [0.22, 1.02, 0.14], fov: 44, aper: 5.8,
-    whip: { fromPos: [-0.30, 1.44, 2.20], fromTarget: [-0.55, 1.24, 0.04], fromFov: 40, dur: 0.24 },
+    pos: [0.16, 1.38, 3.85], target: [0.18, 1.06, 0.12], fov: 46, aper: 5.4,
+    whip: { fromPos: [-0.26, 1.44, 2.35], fromTarget: [-0.52, 1.24, 0.04], fromFov: 41, dur: 0.24 },
   },
   // S04 (11.80 - 15.30): Yoga fanning his collar innocently ("Panas, Do...")
   {
@@ -168,11 +168,11 @@ export const SHOTS = [
     id: 'yoga_beras_mentah', t0: 26.65, t1: 29.85,
     pos: [0.16, 1.46, 2.26], target: [0.34, 1.28, -0.14], fov: 40, aper: 7.4,
   },
-  // S09a (29.85 - 33.65): Low-angle tilt-up reveal of 3-stacked glowing T-Plug Tower + Nando
+  // S09a (29.85 - 33.65): Low-angle tilt-up reveal of 3-stacked glowing T-Plug Tower + Yoga & cooker
   {
     id: 'plug_tower_reveal', t0: 29.85, t1: 33.65,
-    pos: [0.58, 0.96, 2.75], target: [0.98, 0.88, 0.22], fov: 44, aper: 5.8,
-    driftPos: [-0.20, 0.34, 0.28], driftTarget: [-0.14, 0.22, -0.04],
+    pos: [0.56, 1.12, 3.25], target: [0.64, 0.96, 0.16], fov: 44, aper: 5.6,
+    driftPos: [-0.06, 0.14, -0.18], driftTarget: [0.06, 0.08, 0.02],
   },
   // S09b (33.65 - 36.35): PANIC ZOOM-IN #2 ("Itu… LO MAU NYETRIKA?!")
   {
@@ -187,11 +187,11 @@ export const SHOTS = [
     roll: 0.065,
     driftPos: [-0.04, 0.02, -0.30], driftTarget: [0.02, 0.02, 0.0],
   },
-  // S11 (39.35 - 42.90): Wide-medium climax — Nando lunges, Yoga holds iron plug, red Token Meter in back-right, BLACKOUT at 41.46!
+  // S11 (39.35 - 42.90): Wide-medium climax — Nando lunges, Yoga holds iron, sparking tower & Token Meter
   {
     id: 'token_blackout', t0: 39.35, t1: 42.90,
-    pos: [0.16, 1.42, 3.65], target: [0.34, 1.24, -0.35], fov: 46, aper: 4.8,
-    whip: { fromPos: [0.18, 1.42, 4.05], fromTarget: [0.32, 1.26, -0.30], fromFov: 48, dur: 0.18 },
+    pos: [0.08, 1.44, 4.18], target: [0.16, 1.24, -0.35], fov: 47, aper: 4.5,
+    whip: { fromPos: [0.12, 1.46, 4.50], fromTarget: [0.16, 1.26, -0.30], fromFov: 49, dur: 0.18 },
   },
   // S12 (42.90 - 45.45): Low-angle horror-comedy close-up on Yoga's flashlight-lit face in cool dark room
   {
@@ -206,8 +206,8 @@ export const SHOTS = [
   // S14 (47.55 - 52.80): Dolly pull-out bookend — Yoga exits out Shot 1 doorway carrying rice cooker & iron; Nando blinks alone
   {
     id: 'bookend_exit_hold', t0: 47.55, t1: 52.85,
-    pos: [0.10, 1.48, 3.12], target: [0.24, 1.22, -0.60], fov: 45, aper: 5.2,
-    driftPos: [-0.08, 0.04, 0.56], driftTarget: [0.02, 0.04, -0.16],
+    pos: [-0.02, 1.46, 3.35], target: [0.14, 1.22, -0.58], fov: 46, aper: 5.0,
+    driftPos: [-0.14, 0.02, 0.42], driftTarget: [-0.14, 0.02, -0.05],
   },
 ];
 

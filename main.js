@@ -66,9 +66,14 @@ const moonLight = new THREE.DirectionalLight(0x8ab4f8, 0.0);
 moonLight.position.set(-3.2, 2.4, 1.6);
 scene.add(moonLight);
 
-// Yoga's under-chin phone flashlight (activated at 42.55s!)
-const flashLight = new THREE.PointLight(0xfff1bf, 0.0, 3.4, 1.3);
-scene.add(flashLight);
+// Yoga's focused under-chin phone flashlight (activated ONLY during 42.55..47.65s so rest of room stays cool blue!)
+const flashSpot = new THREE.SpotLight(0xfff1bf, 0.0, 2.3, Math.PI / 5.2, 0.62, 1.7);
+const flashTarget = new THREE.Object3D();
+scene.add(flashTarget);
+flashSpot.target = flashTarget;
+scene.add(flashSpot);
+const flashFill = new THREE.PointLight(0xfff2c4, 0.0, 0.90, 2.2);
+scene.add(flashFill);
 
 // —— BUILD KAMAR KOS & HERO CAST ——
 const kos = buildKamarKos(scene);
@@ -248,33 +253,38 @@ function updateProps(t) {
   nando.root.updateMatrixWorld(true);
   yoga.root.updateMatrixWorld(true);
 
-  // 1. Phone: Yoga's hand in S01 -> charging on stool (4.5..42.1s) -> Yoga's hand shining flashlight from 42.1s!
+  // 1. Phone: Yoga's hand in S01 -> charging on stool (4.5..42.1s) -> upright flashlight under chin (42.1..47.65s)
   const stoolPhonePos = new THREE.Vector3(0.64, 0.495, 0.20);
   if (t < 4.50) {
+    kos.phoneProp.visible = true;
     yoga.rightArm.socket.getWorldPosition(_pA);
     yoga.rightArm.socket.getWorldQuaternion(_qA);
     kos.phoneProp.position.copy(_pA);
     kos.phoneProp.quaternion.copy(_qA);
   } else if (t < 42.10) {
+    kos.phoneProp.visible = true;
     kos.phoneProp.position.copy(stoolPhonePos);
     kos.phoneProp.rotation.set(-Math.PI / 2, 0, 0.22);
-  } else if (t < 50.90) {
+  } else if (t < 47.65) {
+    kos.phoneProp.visible = true;
     yoga.rightArm.socket.getWorldPosition(_pA);
-    yoga.rightArm.socket.getWorldQuaternion(_qA);
     kos.phoneProp.position.copy(_pA);
-    kos.phoneProp.rotation.set(-0.62, -0.25, 0);
+    kos.phoneProp.rotation.set(0.15, -0.20, 0);
   } else {
     kos.phoneProp.visible = false;
   }
-  if (t < 50.90) kos.phoneProp.visible = true;
 
-  // Flashlight point light aimed right under Yoga's chin at 42.55s+
-  if (t >= 42.55 && t < 50.90) {
+  // Focused SpotLight + tight chin fill aimed strictly at Yoga's face (room stays deep moonlit night-blue!)
+  if (t >= 42.55 && t < 47.65) {
     kos.phoneProp.getWorldPosition(_pB);
-    flashLight.position.set(_pB.x - 0.06, _pB.y + 0.14, _pB.z + 0.16);
-    flashLight.intensity = 4.2;
+    flashSpot.position.set(_pB.x, _pB.y + 0.05, _pB.z + 0.14);
+    flashTarget.position.set(yoga.root.position.x, 1.56, yoga.root.position.z + 0.06);
+    flashSpot.intensity = 5.0;
+    flashFill.position.set(yoga.root.position.x, 1.40, yoga.root.position.z + 0.34);
+    flashFill.intensity = 0.95;
   } else {
-    flashLight.intensity = 0.0;
+    flashSpot.intensity = 0.0;
+    flashFill.intensity = 0.0;
   }
 
   // 2. Rice cooker: stool (18.85..47.9s) -> Yoga carries out doorway (47.9..52.8s)!
@@ -305,8 +315,13 @@ function updateProps(t) {
     kos.ricePaddle.visible = false;
   }
 
-  // 4. Electric iron (Yoga right hand 33.4..41.8s & S14 carry 47.95..52.8s)
-  if ((t >= 33.40 && t <= 41.80) || t >= 47.95) {
+  // 4. Electric iron (Yoga LEFT hand 33.4..41.8s nose aimed right toward tower; RIGHT hand carry in S14)
+  if (t >= 33.40 && t <= 41.80) {
+    kos.electricIron.visible = true;
+    yoga.leftArm.socket.getWorldPosition(_pA);
+    kos.electricIron.position.copy(_pA);
+    kos.electricIron.rotation.set(0, -0.30, 0);
+  } else if (t >= 47.95) {
     kos.electricIron.visible = true;
     yoga.rightArm.socket.getWorldPosition(_pA);
     yoga.rightArm.socket.getWorldQuaternion(_qA);
@@ -317,12 +332,12 @@ function updateProps(t) {
     kos.electricIron.visible = false;
   }
 
-  // 5. Wrinkled pale-blue shirt (Yoga left hand 33.4..41.7s)
+  // 5. Wrinkled pale-blue collared shirt on hanger (Yoga RIGHT hand 33.4..41.7s, neat in front-left of chest)
   if (t >= 33.40 && t <= 41.70) {
     kos.wrinkledShirt.visible = true;
-    yoga.leftArm.socket.getWorldPosition(_pA);
+    yoga.rightArm.socket.getWorldPosition(_pA);
     kos.wrinkledShirt.position.copy(_pA);
-    kos.wrinkledShirt.rotation.set(0, yoga.root.rotation.y + 0.15, 0.08);
+    kos.wrinkledShirt.rotation.set(0, yoga.root.rotation.y + 0.10, 0);
   } else {
     kos.wrinkledShirt.visible = false;
   }

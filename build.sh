@@ -44,7 +44,7 @@ sh core/render/mux.sh "$HERE/out/video.mp4" "$HERE/out/mix.wav" "$HERE/numpang-n
 node core/render/still.mjs "$HERE" \
   01.4 05.5 10.3 13.4 17.2 21.2 23.2 24.8 28.0 32.1 35.3 38.0 40.8 41.9 42.7 44.0 46.5 49.4 51.4 52.2 \
   --size "$SIZE" --out "$HERE/stills"
-cp "$HERE/stills/t_35.3.jpg" "$HERE/poster.jpg"
+cp "$HERE/stills/t_40.8.jpg" "$HERE/poster.jpg"
 "$LIB/.venv/bin/python" core/render/sheet.py "$HERE/out/contact_sheet.jpg" \
   "$HERE"/stills/t_*.jpg --cols 4 --w 340
 

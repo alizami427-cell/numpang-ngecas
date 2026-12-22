@@ -135,9 +135,10 @@ export function buildKamarKos(scene) {
     outline: 0.005, pos: [-0.67, 0.98, 0.055], cast: false,
   });
 
-  // —— 5. PREPAID TOKEN ELECTRICITY METER ("METERAN TOKEN") beside doorway ——
+  // —— 5. PREPAID TOKEN ELECTRICITY METER ("METERAN TOKEN") elevated proudly above Yoga's head ——
   const meter = new THREE.Group();
-  meter.position.set(0.56, 1.62, -1.82);
+  meter.position.set(0.58, 1.98, -1.82);
+  meter.scale.setScalar(1.22);
   env.add(meter);
   addToonMesh(meter, bevelBox(0.28, 0.38, 0.11, 0.02), toonMat(0xe6dfd0), { outline: 0.008, cast: false });
   addToonMesh(meter, bevelBox(0.22, 0.12, 0.04, 0.008), toonMat(0x2d333a), { outline: 0.004, pos: [0, 0.09, 0.05], cast: false });
@@ -296,20 +297,19 @@ export function buildKamarKos(scene) {
   const flashLed = new THREE.Mesh(new THREE.SphereGeometry(0.020, 10, 10), flashLedMat);
   flashLed.position.set(0, 0.072, 0.015);
   phoneProp.add(flashLed);
-  // Translucent warm flashlight cone mesh (visible t >= 42.55s!)
-  const coneGeo = new THREE.ConeGeometry(0.55, 1.55, 20, 1, true);
-  coneGeo.translate(0, -0.775, 0);
-  coneGeo.rotateX(-Math.PI / 2);
+  // Compact upward warm flashlight cone aimed strictly at Yoga's chin (visible ONLY in S12!)
+  const coneGeo = new THREE.ConeGeometry(0.22, 0.50, 18, 1, true);
+  coneGeo.translate(0, 0.25, 0); // apex at (0,0,0), flares UP (+Y) toward chin
   const coneMat = new THREE.MeshBasicMaterial({
     color: 0xfff3b8,
     transparent: true,
-    opacity: 0.20,
+    opacity: 0.14,
     side: THREE.DoubleSide,
     depthWrite: false,
     blending: THREE.AdditiveBlending,
   });
   const flashCone = new THREE.Mesh(coneGeo, coneMat);
-  flashCone.position.set(0, 0.06, 0.02);
+  flashCone.position.set(0, 0.08, 0.02);
   flashCone.visible = false;
   phoneProp.add(flashCone);
 
@@ -450,40 +450,88 @@ export function buildKamarKos(scene) {
   towerGlow.position.set(1.06, 0.95, 0.42);
   scene.add(towerGlow);
 
-  // G. Chunky Mint-Blue Electric Iron ("Setrika")
+  // G. Classic Side-Profile Electric Steam Iron ("Setrika", nose pointing +X toward T-plug tower!)
   const electricIron = new THREE.Group();
   scene.add(electricIron);
-  // Metallic soleplate
-  addToonMesh(electricIron, bevelBox(0.14, 0.032, 0.25, 0.015), toonMat(0xcfd8e0), {
-    outline: 0.008, pos: [0, 0.016, 0.01],
+  // Metallic silver soleplate base + pointed front nose along +X
+  addToonMesh(electricIron, bevelBox(0.24, 0.030, 0.13, 0.012), toonMat(0xcfd8e0), {
+    outline: 0.008, pos: [0, 0.015, 0],
   });
-  // Mint-blue main shell & arched handle
-  addToonMesh(electricIron, bevelBox(0.125, 0.075, 0.20, 0.025), toonMat(0x4ea3c9), {
-    outline: 0.008, pos: [0, 0.068, -0.01],
+  addToonMesh(electricIron, new THREE.ConeGeometry(0.064, 0.10, 4), toonMat(0xcfd8e0), {
+    outline: 0.007, pos: [0.155, 0.016, 0], rot: [Math.PI / 4, 0, -Math.PI / 2],
   });
-  addToonMesh(electricIron, bevelBox(0.042, 0.085, 0.15, 0.015), toonMat(0xedf4f8), {
-    outline: 0.007, pos: [0, 0.138, -0.02],
+  // Angled mint-blue lower water-tank shell
+  addToonMesh(electricIron, bevelBox(0.18, 0.065, 0.115, 0.022), toonMat(0x4ea3c9), {
+    outline: 0.008, pos: [-0.02, 0.058, 0],
   });
-  // Iron front nose tip
-  addToonMesh(electricIron, new THREE.ConeGeometry(0.068, 0.09, 4), toonMat(0x4ea3c9), {
-    outline: 0.007, pos: [0, 0.055, 0.115], rot: [Math.PI / 2, Math.PI / 4, 0],
+  addToonMesh(electricIron, new THREE.ConeGeometry(0.054, 0.10, 4), toonMat(0x4ea3c9), {
+    outline: 0.007, pos: [0.105, 0.052, 0], rot: [Math.PI / 4, 0, -Math.PI / 2],
+  });
+  // Raised curved white arched handle with clear air gap (rear post + top bar + front slope)
+  addToonMesh(electricIron, bevelBox(0.042, 0.105, 0.055, 0.014), toonMat(0xedf4f8), {
+    outline: 0.007, pos: [-0.088, 0.125, 0], rot: [0, 0, 0.18],
+  });
+  addToonMesh(electricIron, bevelBox(0.165, 0.036, 0.048, 0.014), toonMat(0xedf4f8), {
+    outline: 0.007, pos: [-0.01, 0.168, 0], rot: [0, 0, -0.06],
+  });
+  addToonMesh(electricIron, bevelBox(0.040, 0.095, 0.050, 0.014), toonMat(0xedf4f8), {
+    outline: 0.007, pos: [0.068, 0.122, 0], rot: [0, 0, -0.42],
+  });
+  // Small red temperature dial knob + rear dark cord stub (-X)
+  addToonMesh(electricIron, new THREE.CylinderGeometry(0.022, 0.022, 0.026, 12), toonMat(0xe0483e), {
+    outline: 0.005, pos: [-0.005, 0.10, 0],
+  });
+  addToonMesh(electricIron, bevelBox(0.09, 0.018, 0.018, 0.006), toonMat(0x2a2420), {
+    outline: 0.004, pos: [-0.145, 0.055, 0], rot: [0, 0, -0.35],
   });
 
-  // H. Wrinkled Pale-Blue Dress Shirt ("kemeja lecek buat presentasi pagi")
+  // H. T-Shaped Pale-Blue Collared Dress Shirt on a Brown Coat Hanger ("kemeja lecek buat presentasi pagi")
   const wrinkledShirt = new THREE.Group();
   scene.add(wrinkledShirt);
-  addToonMesh(wrinkledShirt, bevelBox(0.28, 0.34, 0.045, 0.018), toonMat(0x9ec5e6), {
-    outline: 0.008, pos: [0, -0.14, 0], rot: [0.08, 0, 0.05],
+  const hangerMat = toonMat(0x7c4f2e);
+  // Coat hanger hook + sloped shoulders
+  addToonMesh(wrinkledShirt, new THREE.TorusGeometry(0.028, 0.007, 6, 12, Math.PI * 1.35), toonMat(0xc5cdd4), {
+    outline: 0, pos: [0, 0.125, 0], rot: [0, 0, -0.3], cast: false,
   });
-  addToonMesh(wrinkledShirt, bevelBox(0.14, 0.06, 0.055, 0.012), toonMat(0xdcebf7), {
-    outline: 0.006, pos: [0, 0.02, 0],
+  addToonMesh(wrinkledShirt, bevelBox(0.18, 0.018, 0.020, 0.006), hangerMat, {
+    outline: 0.004, pos: [-0.075, 0.062, 0], rot: [0, 0, 0.34], cast: false,
   });
-  // Wrinkle zig-zag crease blocks
-  addToonMesh(wrinkledShirt, bevelBox(0.18, 0.03, 0.052, 0.01), toonMat(0x7ca6cc), {
-    outline: 0, pos: [-0.02, -0.12, 0.01], rot: [0, 0, -0.22], cast: false,
+  addToonMesh(wrinkledShirt, bevelBox(0.18, 0.018, 0.020, 0.006), hangerMat, {
+    outline: 0.004, pos: [0.075, 0.062, 0], rot: [0, 0, -0.34], cast: false,
   });
-  addToonMesh(wrinkledShirt, bevelBox(0.16, 0.03, 0.052, 0.01), toonMat(0x7ca6cc), {
-    outline: 0, pos: [0.03, -0.22, 0.01], rot: [0, 0, 0.18], cast: false,
+  // Shirt torso
+  const shirtBlue = toonMat(0x98c2e8);
+  addToonMesh(wrinkledShirt, bevelBox(0.26, 0.32, 0.045, 0.016), shirtBlue, {
+    outline: 0.008, pos: [0, -0.12, 0],
+  });
+  // Two angled hanging short sleeves
+  addToonMesh(wrinkledShirt, bevelBox(0.11, 0.13, 0.040, 0.014), shirtBlue, {
+    outline: 0.007, pos: [-0.165, -0.02, 0], rot: [0, 0, -0.45],
+  });
+  addToonMesh(wrinkledShirt, bevelBox(0.11, 0.13, 0.040, 0.014), shirtBlue, {
+    outline: 0.007, pos: [0.165, -0.02, 0], rot: [0, 0, 0.45],
+  });
+  // Crisp white V-collar flaps
+  addToonMesh(wrinkledShirt, bevelBox(0.085, 0.055, 0.052, 0.010), toonMat(0xf4f8fc), {
+    outline: 0.005, pos: [-0.045, 0.035, 0.004], rot: [0, 0, -0.40], cast: false,
+  });
+  addToonMesh(wrinkledShirt, bevelBox(0.085, 0.055, 0.052, 0.010), toonMat(0xf4f8fc), {
+    outline: 0.005, pos: [0.045, 0.035, 0.004], rot: [0, 0, 0.40], cast: false,
+  });
+  // Button placket + 3 small dark buttons + wrinkle crease bars
+  addToonMesh(wrinkledShirt, bevelBox(0.032, 0.27, 0.050, 0.006), toonMat(0xdceaf7), {
+    outline: 0, pos: [0, -0.135, 0.004], cast: false,
+  });
+  for (const by of [-0.06, -0.14, -0.22]) {
+    addToonMesh(wrinkledShirt, new THREE.CylinderGeometry(0.009, 0.009, 0.012, 8), toonMat(0x3a4d5f), {
+      outline: 0, pos: [0, by, 0.030], rot: [Math.PI / 2, 0, 0], cast: false,
+    });
+  }
+  addToonMesh(wrinkledShirt, bevelBox(0.11, 0.022, 0.050, 0.008), toonMat(0x759ec4), {
+    outline: 0, pos: [-0.06, -0.11, 0.004], rot: [0, 0, -0.25], cast: false,
+  });
+  addToonMesh(wrinkledShirt, bevelBox(0.10, 0.022, 0.050, 0.008), toonMat(0x759ec4), {
+    outline: 0, pos: [0.06, -0.21, 0.004], rot: [0, 0, 0.22], cast: false,
   });
 
   let lastMeterKey = '';
@@ -612,7 +660,7 @@ export function buildKamarKos(scene) {
     const phoneOnFlash = t >= 42.55;
     phoneScreenMat.color.setHex(phoneOnFlash ? 0x8ef2b8 : (t < 4.5 ? 0xff5a4e : 0x45e082));
     flashLedMat.color.setHex(phoneOnFlash ? 0xfffce0 : 0x33383e);
-    flashCone.visible = phoneOnFlash && t < 50.90;
+    flashCone.visible = phoneOnFlash && t < 45.45;
 
     // Charger visible once plugged in
     chargerPlug.visible = t >= 4.50;

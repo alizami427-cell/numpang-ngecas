@@ -490,26 +490,26 @@ export function poseYoga(rig, t, mouthOpen) {
     lShX = -1.02; lShZ = 0.28; lElX = -0.62;
     rShX = -1.08; rShZ = -0.22; rElX = -0.62;
   } else if (t < 39.35) {
-    // S10: Proudly holding wrinkled blue shirt (left hand) & mint-blue electric iron (right hand)
+    // S10: Proudly holding Electric Iron (left arm, screen right) & Shirt on Hanger (right arm, screen left)
     expr = 'innocent';
     headZ = 0.06;
-    lShX = -1.24; lShZ = 0.32; lElX = -0.48;
-    rShX = -1.28; rShZ = -0.20; rElX = -0.58;
+    lShX = -1.22; lShZ = 0.36; lElX = -0.52;
+    rShX = -1.16; rShZ = 0.12; rElX = -0.62;
   } else if (t < 41.46) {
-    // S11: Reaching iron plug closer to sparking tower!
+    // S11: Reaching iron right toward sparking tower; shirt tucked safely close to chest (clear of Nando!)
     expr = 'innocent';
     const reach = eo(seg(t, 39.45, 41.20));
     torsoX = lerp(0, 0.10, reach);
-    lShX = lerp(-1.24, -1.05, reach); lShZ = 0.32; lElX = -0.55;
-    rShX = lerp(-1.28, -1.48, reach); rShZ = lerp(-0.20, 0.38, reach); rElX = lerp(-0.58, -0.30, reach);
+    lShX = lerp(-1.22, -1.42, reach); lShZ = lerp(0.36, 0.62, reach); lElX = lerp(-0.52, -0.22, reach);
+    rShX = -0.95; rShZ = 0.18; rElX = -0.78;
   } else if (t < 45.45) {
-    // S12: Holding flashlight phone under own chin — innocent baffled eyes! ("Lho... kamar lo juga mati lampu, Do?")
+    // S12: Holding flashlight phone centered beneath own chin — innocent baffled eyes!
     expr = 'wide';
     headZ = 0.07;
     headX = 0.05;
     lookX = -0.22;
-    rShX = -0.85; rShZ = -0.10; rElX = -1.18;
-    lShX = -0.30; lShZ = 0.18; lElX = -0.42;
+    rShX = -0.82; rShZ = 0.24; rElX = -1.28;
+    lShX = -0.25; lShZ = 0.16; lElX = -0.40;
   } else if (t < 47.55) {
     expr = 'innocent';
     lookX = -0.28;

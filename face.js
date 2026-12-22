@@ -275,7 +275,7 @@ export class FaceRig {
     c.strokeStyle = this.browColor;
     c.lineWidth = isNando ? 15 : 14;
     c.lineCap = 'round';
-    const browBaseY = eyeY - 82;
+    const browBaseY = isNando ? eyeY - 96 : eyeY - 84;
     const drawBrow = (cx, side) => {
       c.save();
       c.translate(cx, browBaseY);
@@ -330,32 +330,56 @@ export class FaceRig {
     const isShock = expr === 'shock' || expr === 'wide';
 
     if (isBigYell) {
-      const yellOpen = Math.max(open, expr === 'horror' ? 0.68 : 0.44);
-      const mw = 68 + yellOpen * 32;
-      const mh = 34 + yellOpen * 48;
+      const yellOpen = Math.max(open, expr === 'horror' ? 0.68 : 0.46);
+      const mw = 70 + yellOpen * 30;
+      const mh = 36 + yellOpen * 46;
+      // Terrified scream frown-arch (corners droop sharply down, NOT a smiling D-shape!)
+      const traceScream = () => {
+        c.beginPath();
+        c.moveTo(-mw, mh * 0.35);
+        c.quadraticCurveTo(0, -mh * 0.95, mw, mh * 0.35);
+        c.quadraticCurveTo(mw * 0.55, mh * 0.72, 0, mh * 0.42);
+        c.quadraticCurveTo(-mw * 0.55, mh * 0.72, -mw, mh * 0.35);
+        c.closePath();
+      };
       c.fillStyle = '#5a1a1d';
-      c.strokeStyle = INK;
-      c.lineWidth = 10;
-      c.beginPath();
-      c.moveTo(-mw, -mh * 0.45);
-      c.quadraticCurveTo(0, -mh * 0.85, mw, -mh * 0.45);
-      c.quadraticCurveTo(mw * 0.95, mh * 0.78, 0, mh * 0.84);
-      c.quadraticCurveTo(-mw * 0.95, mh * 0.78, -mw, -mh * 0.45);
-      c.closePath();
+      traceScream();
       c.fill();
 
       c.save();
+      traceScream();
       c.clip();
+      // Upper clenched-panic teeth strip along top arch
       c.fillStyle = '#fffdf8';
-      c.fillRect(-mw, -mh, mw * 2, mh * 0.54);
-      c.fillStyle = '#e56f73';
       c.beginPath();
-      c.ellipse(0, mh * 0.56, mw * 0.54, mh * 0.42, 0, 0, Math.PI * 2);
+      c.moveTo(-mw, mh * 0.25);
+      c.quadraticCurveTo(0, -mh * 0.98, mw, mh * 0.25);
+      c.lineTo(mw, -mh * 0.02);
+      c.quadraticCurveTo(0, -mh * 0.54, -mw, -mh * 0.02);
+      c.closePath();
       c.fill();
+      if (expr === 'horror') {
+        // Lower clenched teeth bar on max horror
+        c.beginPath();
+        c.moveTo(-mw, mh * 0.62);
+        c.quadraticCurveTo(0, mh * 0.14, mw, mh * 0.62);
+        c.lineTo(mw, mh * 0.85);
+        c.lineTo(-mw, mh * 0.85);
+        c.closePath();
+        c.fill();
+      } else {
+        // Trembling tongue arch at bottom center on panic yell
+        c.fillStyle = '#e56f73';
+        c.beginPath();
+        c.ellipse(0, mh * 0.42, mw * 0.46, mh * 0.32, 0, 0, Math.PI * 2);
+        c.fill();
+      }
       c.restore();
 
       c.strokeStyle = INK;
       c.lineWidth = 10;
+      c.lineJoin = 'round';
+      traceScream();
       c.stroke();
     } else if (open > 0.10) {
       const mw = 38 + open * 34;

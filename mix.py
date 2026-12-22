@@ -296,16 +296,16 @@ def build_ambience(dur):
         buf[r0:end_warm, 0] += steam * 0.6
         buf[r0:end_warm, 1] += steam * 1.1
 
-    # Quiet night crickets after flashlight click (42.55s -> end; dead silent during 41.48..42.55s!)
+    # Soft distant evening room-breeze after flashlight click (42.55s -> end; dead silent during 41.48..42.55s!)
     n0 = int(42.55 * SR)
     if n_samp > n0:
         d = (n_samp - n0) / SR
         tt = sfx.t_(d)
-        chirp = np.sin(2 * np.pi * 4100 * tt) * np.maximum(0, np.sin(2 * np.pi * 1.8 * tt)) ** 8 * 0.004
-        night_air = sfx.lp(sfx.brown(d), 190) * 0.005
+        breeze = sfx.bp(sfx.brown(d), 140, 620) * 0.005
+        night_air = sfx.lp(sfx.brown(d), 190) * 0.004
         fade = np.minimum(1.0, tt / 0.5)
-        buf[n0:, 0] += (night_air + chirp * 0.8) * fade
-        buf[n0:, 1] += (night_air + chirp * 1.1) * fade
+        buf[n0:, 0] += (night_air + breeze * 0.9) * fade
+        buf[n0:, 1] += (night_air + breeze * 1.1) * fade
 
     return buf
 

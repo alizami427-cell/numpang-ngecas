@@ -198,7 +198,7 @@ export function drawOverlay(c, W, H, t, anchors) {
         const s2 = back(seg(t, a + 0.65, a + 0.85), 1.8) * (1 - seg(t, b - 0.18, b));
         drawSweatDrop(c, px + 94, py + 76 - bounce * 0.7, s2 * 0.90);
       }
-      drawShockBadge(c, clamp(px - 530, 150, 310), clamp(py - 50, 220, 470), badge, s1 * 1.15, -0.18, '#ff594d');
+      drawShockBadge(c, 185, 275, badge, s1 * 1.15, -0.18, '#ff594d');
     }
   }
 
